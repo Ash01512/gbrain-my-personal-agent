@@ -17,7 +17,21 @@
       "mcp__Supabase__get_advisors",
       "mcp__Supabase__get_cost",
       "mcp__Supabase__query_logs",
-      "mcp__Supabase__search_docs"
+      "mcp__Supabase__search_docs",
+
+      "mcp__Cloudflare_Developer_Platform__workers_list",
+      "mcp__Cloudflare_Developer_Platform__workers_get_worker",
+      "mcp__Cloudflare_Developer_Platform__workers_get_worker_code",
+      "mcp__Cloudflare_Developer_Platform__d1_databases_list",
+      "mcp__Cloudflare_Developer_Platform__d1_database_get",
+      "mcp__Cloudflare_Developer_Platform__kv_namespaces_list",
+      "mcp__Cloudflare_Developer_Platform__kv_namespace_get",
+      "mcp__Cloudflare_Developer_Platform__r2_buckets_list",
+      "mcp__Cloudflare_Developer_Platform__r2_bucket_get",
+      "mcp__Cloudflare_Developer_Platform__hyperdrive_configs_list",
+      "mcp__Cloudflare_Developer_Platform__hyperdrive_config_get",
+      "mcp__Cloudflare_Developer_Platform__search_cloudflare_documentation",
+      "mcp__Cloudflare_Developer_Platform__migrate_pages_to_workers_guide"
     ]
   },
   "hooks": {

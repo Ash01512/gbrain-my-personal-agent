@@ -120,7 +120,7 @@ Run `/gstack-upgrade` to update. The `browse` binary lives at
 This repo runs in Claude Code on the web, where the container is ephemeral: `$HOME` is
 rebuilt every session, so gstack, gbrain, and the browser bridge all have to be
 re-established before the agent can use them. That is what the session bootstrap below
-does. Two quirks it works around:
+does. Three quirks it works around:
 
 - **Chromium.** `cdn.playwright.dev` is blocked by the sandbox network policy, so
   `playwright install` always fails. The image ships Chromium at
@@ -133,6 +133,16 @@ does. Two quirks it works around:
 - **gbrain** is installed by the hook but only configured when `GBRAIN_DATABASE_URL` is
   present (see below). Without a brain, brain-aware blocks stay suppressed in the
   planning skills.
+- **Cloudflare deploys cannot run from a web session as written.**
+  `scripts/deploy.sh` falls back to `wrangler login`, which opens a browser — there is
+  no browser here, so it hangs rather than failing. The Cloudflare MCP server does not
+  close the gap: it can *read* Workers (`workers_list`, `workers_get_worker`) and manage
+  D1/KV/R2, but it has no deploy, DNS, or zone tool, so nothing about it can publish a
+  Worker or attach a domain. To deploy from a session, set `CLOUDFLARE_API_TOKEN` (and
+  `CLOUDFLARE_ACCOUNT_ID`) in the environment's variables; wrangler picks both up and
+  skips the login. Scope the token to *Account → Workers Scripts → Edit*, plus
+  *Zone → DNS → Edit* only if a custom domain is being attached. Deploy locally
+  otherwise — `wrangler login` works fine on a real machine.
 
 ## Session bootstrap
 

@@ -11,6 +11,8 @@ session there.
 
 ## Layout
 
+- `.claude/skills/amazon-product-research/` -- the research workflow itself
+- `setup.sh` -- the whole setup process, idempotent, run by the hook
 - `scripts/preflight.sh` -- checks egress and credentials, reports what is missing
 - `scripts/register-mcp.sh` -- registers the MCP server (idempotent)
 - `scripts/verify.sh` -- confirms the server is registered and connecting

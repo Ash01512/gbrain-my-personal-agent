@@ -35,6 +35,24 @@ re-establishes itself without anyone touching it.
 
 Exit codes: `0` set up and connected, `2` waiting on a human, `1` broken.
 
+## Using it for product research
+
+Once connected, ask in plain language:
+
+> "Should I sell collapsible dog bowls on Amazon?"
+> "How competitive is the yoga mat niche?"
+> "Compare bamboo cutting boards vs. acacia."
+
+The `amazon-product-research` skill in `.claude/skills/` picks these up and
+runs a five-phase workflow — demand, competition, economics, keywords, verdict
+— against whatever Jungle Scout tools the server exposes. It works for any
+product, ASIN, niche or category; nothing is hardcoded to a catalogue.
+
+It discovers the available tools at runtime rather than assuming names, since
+those vary by Composio toolkit version and Jungle Scout plan. If a phase's
+tool is missing it says so instead of estimating, so no figure in a report is
+invented.
+
 ## What still needs a person, once
 
 Three things cannot be done from inside a container, and `setup.sh` exits `2`
